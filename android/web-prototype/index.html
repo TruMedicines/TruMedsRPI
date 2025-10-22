@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Pill segmentation prototype (OpenCV.js)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 12px; background:#f5f5f5; }
+    video, canvas { border: 1px solid #444; max-width: 100%; height: auto; }
+    #controls { margin-top: 8px; }
+    label { margin-right: 8px; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .col { display:flex; flex-direction:column; gap:4px; }
+    button { padding:8px 12px; }
+  </style>
+</head>
+<body>
+  <h2>Pill segmentation prototype (OpenCV.js)</h2>
+  <div class="row">
+    <div class="col">
+      <video id="video" autoplay playsinline width="640" height="480"></video>
+      <div id="controls">
+        <label>Threshold: <input id="thresh" type="range" min="0" max="255" value="120"/></label>
+        <label>Hough param2: <input id="houghP2" type="range" min="5" max="100" value="30"/></label>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="capture">Capture Frame</button>
+      </div>
+    </div>
+    <div class="col">
+      <canvas id="output" width="640" height="480"></canvas>
+      <div><small>Output overlay (contours, circles)</small></div>
+      <div id="status" style="margin-top:8px;">loading OpenCV.js...</div>
+    </div>
+  </div>
+
+  <!-- OpenCV.js (WASM). This URL uses official docs CDN; you may host your own copy for production. -->
+  <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();"></script>
+  <script src="app.js"></script>
+</body>
+</html>
