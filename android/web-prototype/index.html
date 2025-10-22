@@ -34,8 +34,9 @@
     </div>
   </div>
 
-  <!-- OpenCV.js (WASM). This URL uses official docs CDN; you may host your own copy for production. -->
-  <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();"></script>
+  <!-- Load app.js first so it defines onOpenCvReady before opencv.js calls it -->
   <script src="app.js"></script>
+  <!-- OpenCV.js (WASM). This URL uses official docs CDN; you may host your own copy for production. -->
+  <script src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();"></script>
 </body>
 </html>
